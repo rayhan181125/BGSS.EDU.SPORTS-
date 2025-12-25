@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Sports Portfolio - Meet Our Athletes</title>
+    <meta name="description"
+        content="Explore our athletes' portfolios, stats, and achievements at our Dhaka-based school.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --border-gray: #E6E6E6;
+            --accent-blue: #0F3D5E;
+            --accent-gold: #D4AF37;
+            --off-white: #FAFAFA;
+            --light-gray: #F5F5F5;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        header {
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: contain;
+            display: block;
+            background: var(--light-gray);
+            padding: 5px;
+        }
+
+        .school-info h1 {
+            font-size: 1.75rem;
+            color: var(--accent-blue);
+            margin-bottom: 0.25rem;
+            line-height: 1.05;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .school-info p {
+            font-size: 0.875rem;
+            color: #333;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        .hero {
+            background: #2a2a2a;
+            padding: 3.5rem 2rem;
+            text-align: center;
+            color: var(--bg-white);
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h2 {
+            font-size: 2.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--bg-white);
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            margin-bottom: 1.25rem;
+            color: #ddd;
+            opacity: 1;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .filters {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-gray);
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--accent-blue);
+        }
+
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-gray);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: var(--bg-white);
+            color: var(--text-dark);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--accent-blue);
+        }
+
+        .player-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .player-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .player-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent-gold);
+        }
+
+        .player-photo {
+            width: 100%;
+            height: 280px;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        .player-info {
+            padding: 1.5rem;
+        }
+
+        .player-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-blue);
+        }
+
+        .player-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .meta-tag {
+            padding: 0.35rem 0.75rem;
+            background: var(--light-gray);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            border: 1px solid var(--border-gray);
+        }
+
+        .player-achievements {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .view-portfolio {
+            display: block;
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--accent-blue);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .view-portfolio:hover {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+        }
+
+        .portfolio-hero {
+            background: var(--light-gray);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .portfolio-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            background: var(--bg-white);
+            border: 4px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        .portfolio-title {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-subtitle {
+            font-size: 1.25rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .jersey-number {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .portfolio-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .portfolio-section {
+            margin-bottom: 4rem;
+        }
+
+        .portfolio-section h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-blue);
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-gray);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-tag {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-white);
+            border: 2px solid var(--accent-blue);
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--accent-blue);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: var(--light-gray);
+            border-radius: 8px;
+            border: 1px solid var(--border-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .banner {
+            width: 100%;
+            background: transparent;
+            padding: 1rem 0;
+            text-align: left;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .banner-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .banner-text-left {
+            flex: 1;
+            text-align: left;
+            margin-left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .banner-logo {
+            width: 96px;
+            height: 96px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            overflow: hidden;
+            padding: 8px;
+        }
+
+        .banner-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .banner-text h2 {
+            font-size: 2.25rem;
+            margin-bottom: 0.25rem;
+            line-height: 1.05;
+            color: var(--accent-blue);
+            text-shadow: none;
+        }
+
+        .banner-text p {
+            font-size: 1.05rem;
+            margin: 0;
+            color: #666;
+            text-shadow: none;
+            opacity: 1;
+        }
+
+        footer {
+            background: var(--light-gray);
+            border-top: 1px solid var(--border-gray);
+            padding: 3rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--accent-blue);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #666;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-white);
+            border: 1px solid var(--border-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-gray);
+            color: #666;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-white);
+            color: var(--accent-blue);
+            text-decoration: none;
+            border: 2px solid var(--accent-blue);
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--accent-blue);
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-white);
+                border-bottom: 1px solid var(--border-gray);
+                padding: 1rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .player-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-title {
+                font-size: 2rem;
+            }
+
+            .banner-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .banner-logo {
+                width: 80px;
+                height: 80px;
+            }
+
+            .banner-text h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAADY0lEQVR4AURTA3AkTRj9Jnbpt23bPNu2bds2Y9u2tcZpY2MVJ4flu87k0FXt7qeeoafl01NjyWPrF06rYg+PDZAkRobIU1q8RbGG3BqhIau6vC1Qmhi3IfH4pJcP/uLy/aWp9LzMJlqXcpb+vT7/VU9B1OXSBnlnTnU5LgsisC7tDGTqKpQ130JKRSEETcoeX3Gs5383Fry5vySQaBq7PydsG43yWf5KpCI9rrheZg1WpCBIEIvSjAiUe5+DPjoCFfmpCBUlwE+WhOIGGSIUaemjfJe/uTByDxGtfs3BRxRzoaRBbt2fcwNFOdHQL1oE3StvQOvoArWDE7SvvArtnNkQZEXjfGkwiuok8JfEe7ke+tGZ1ieeGMGk6S6Xh6Nw8PKvv0PzEqFzIsd6G7RzrBLHKkH/w48QZsXARxKP8kZF947085PJT5wQlM083ywNh3rJIv6g9gMbGJUcBjzZZUcbtBHr+UpQz5qBCGYno6oULOgESqsorg2/nQlJQRJ0b73NH+oYbQOzhoO5lUPfMQ49mzjoPuUBeDt3suMRp8oHe512yq4WDPjLk1ETFQSNiysvV/e1DUz1HADiq6mWg/5PXgWfSUuIP3zlLNB66SMqqJMM1PWq0ZeeCrWzCw+gfpFZkA8BWPSE3v02zNZzgM6oCDT26yBqvv2ImJcaa38/DAIBNG8RWVC72uBRHjfEXsPxeXRNHcyCoGEWDMUlsHb3ILdW2EbesoSArrJidiEPPWvXDgLwwXUvtUHfARt0jLHBgyiWwxqOB+hevBgGoRDdGWnwlyXG0qqEI8Nut6i0sFgZWw30f/89BMJXdonV7hUsg58Juh9+hvHuXcAKqNqqujYkn5xAtNzN/roo6qy2RmV9lJYOY1UVulatYi/yDrTOrnzVf/4WOlcthlGlgoEp1Ssl8JElXKc9XzjR7PBtNCxo1UshBaGRmnsKi9lsQq6qBAWZEbgd4glF4HUUpUcgRBgP7f0udDCikEz/pBEha1+fE7WDiL4lWph5nP7wXPgS+xrP3Wqv0snbKhB1Jxve0gTcEMfy48yqMgz+aJ6imCv/+C17bUuZL9EUel4+PT2OPNZ/5bg0ev9wT2F0ULKqoC6vVtRfWC/tT3286wfvzz65Zmn6mnovnlJtDo0uL7g+AIoCeoqbkKGcAAAAAElFTkSuQmCC"
+                    alt="BGSS Logo" class="logo-img" />
+                <div class="school-info">
+                    <h1>BGSS.EDU.SPORT</h1>
+                    <p>Dhaka, Bangladesh</p>
+                </div>
+            </div>
+            <nav>
+                <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+                <ul id="nav-menu">
+                    <li><a href="#" onclick="showHome(); return false;">Home</a></li>
+                    <li><a href="#players">Players</a></li>
+                    <li><a href="#">Teams</a></li>
+                    <li><a href="#">Fixtures</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="banner">
+        <div class="banner-inner">
+            <div class="banner-text banner-text-left">
+                <h2>BHASHANTEK GOVT. SECONDARY SCHOOL</h2>
+                <p>Dhaka, Bangladesh</p>
+            </div>
+            <div class="banner-logo" aria-hidden="true">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAADY0lEQVR4AURTA3AkTRj9Jnbpt23bPNu2bds2Y9u2tcZpY2MVJ4flu87k0FXt7qeeoafl01NjyWPrF06rYg+PDZAkRobIU1q8RbGG3BqhIau6vC1Qmhi3IfH4pJcP/uLy/aWp9LzMJlqXcpb+vT7/VU9B1OXSBnlnTnU5LgsisC7tDGTqKpQ130JKRSEETcoeX3Gs5383Fry5vySQaBq7PydsG43yWf5KpCI9rrheZg1WpCBIEIvSjAiUe5+DPjoCFfmpCBUlwE+WhOIGGSIUaemjfJe/uTByDxGtfs3BRxRzoaRBbt2fcwNFOdHQL1oE3StvQOvoArWDE7SvvArtnNkQZEXjfGkwiuok8JfEe7ke+tGZ1ieeGMGk6S6Xh6Nw8PKvv0PzEqFzIsd6G7RzrBLHKkH/w48QZsXARxKP8kZF947085PJT5wQlM083ywNh3rJIv6g9gMbGJUcBjzZZUcbtBHr+UpQz5qBCGYno6oULOgESqsorg2/nQlJQRJ0b73NH+oYbQOzhoO5lUPfMQ49mzjoPuUBeDt3suMRp8oHe512yq4WDPjLk1ETFQSNiysvV/e1DUz1HADiq6mWg/5PXgWfSUuIP3zlLNB66SMqqJMM1PWq0ZeeCrWzCw+gfpFZkA8BWPSE3v02zNZzgM6oCDT26yBqvv2ImJcaa38/DAIBNG8RWVC72uBRHjfEXsPxeXRNHcyCoGEWDMUlsHb3ILdW2EbesoSArrJidiEPPWvXDgLwwXUvtUHfARt0jLHBgyiWwxqOB+hevBgGoRDdGWnwlyXG0qqEI8Nut6i0sFgZWw30f/89BMJXdonV7hUsg58Juh9+hvHuXcAKqNqqujYkn5xAtNzN/roo6qy2RmV9lJYOY1UVulatYi/yDrTOrnzVf/4WOlcthlGlgoEp1Ssl8JElXKc9XzjR7PBtNCxo1UshBaGRmnsKi9lsQq6qBAWZEbgd4glF4HUUpUcgRBgP7f0udDCikEz/pBEha1+fE7WDiL4lWph5nP7wXPgS+xrP3Wqv0snbKhB1Jxve0gTcEMfy48yqMgz+aJ6imCv/+C17bUuZL9EUel4+PT2OPNZ/5bg0ev9wT2F0ULKqoC6vVtRfWC/tT3286wfvzz65Zmn6mnovnlJtDo0uL7g+AIoCeoqbkKGcAAAAAElFTkSuQmCC"
+                    alt="BGSS Logo" />
+            </div>
+        </div>
+    </section>
+
+    <div id="home-page">
+        <section class="hero">
+            <h2>BGGSS_SPORTS_PLAYER</h2>
+            <p>Meet our athletes. See their progress.</p>
+            <a href="#players" class="cta-button">View Players</a>
+        </section>
+
+        <div class="container">
+            <section class="filters" id="players">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="search">Search Player</label>
+                        <input type="text" id="search" placeholder="Name, Roll, Class..." onkeyup="filterPlayers()">
+                    </div>
+                    <div class="filter-group">
+                        <label for="class-filter">Class</label>
+                        <select id="class-filter" onchange="filterPlayers()">
+                            <option value="">All Classes</option>
+                            <option value="9">Class 9</option>
+                            <option value="10">Class 10</option>
+                            <option value="11">Class 11</option>
+                            <option value="12">Class 12</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="sport-filter">Sport</label>
+                        <select id="sport-filter" onchange="filterPlayers()">
+                            <option value="">All Sports</option>
+                            <option value="Football">Football</option>
+                            <option value="Cricket">Cricket</option>
+                            <option value="Basketball">Basketball</option>
+                            <option value="Athletics">Athletics</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="position-filter">Position</label>
+                        <select id="position-filter" onchange="filterPlayers()">
+                            <option value="">All Positions</option>
+                            <option value="Forward">Forward</option>
+                            <option value="Midfielder">Midfielder</option>
+                            <option value="Defender">Defender</option>
+                            <option value="Batsman">Batsman</option>
+                            <option value="Bowler">Bowler</option>
+                            <option value="Guard">Guard</option>
+                            <option value="Sprinter">Sprinter</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <h2 class="section-title">Our Athletes</h2>
+            <div class="player-grid" id="player-grid"></div>
+        </div>
+    </div>
+
+    <div id="portfolio-page" class="hidden">
+        <div class="portfolio-hero">
+            <div class="portfolio-photo" id="portfolio-photo"></div>
+            <h2 class="portfolio-title" id="portfolio-name"></h2>
+            <p class="portfolio-subtitle" id="portfolio-sport"></p>
+            <span class="jersey-number" id="portfolio-jersey"></span>
+        </div>
+
+        <div class="portfolio-content">
+            <a href="#" class="back-button" onclick="showHome(); return false;">← Back to Players</a>
+
+            <div class="portfolio-section">
+                <h3>Biography</h3>
+                <p id="portfolio-bio"></p>
+            </div>
+
+            <div class="portfolio-section">
+                <h3>Statistics</h3>
+                <div class="stats-grid" id="portfolio-stats"></div>
+            </div>
+
+            <div class="portfolio-section">
+                <h3>Achievements</h3>
+                <p id="portfolio-achievements"></p>
+            </div>
+
+            <div class="portfolio-section">
+                <h3>Skills</h3>
+                <div class="skills-list" id="portfolio-skills"></div>
+            </div>
+
+            <div class="portfolio-section">
+                <h3>Gallery</h3>
+                <div class="gallery-grid" id="portfolio-gallery"></div>
+            </div>
+
+            <div class="portfolio-section">
+                <h3>Coach's Notes</h3>
+                <p id="portfolio-coach-notes"></p>
+            </div>
+
+            <div class="portfolio-section">
+                <a href="#" class="download-btn" onclick="downloadProfile(); return false;">📄 Download PDF Profile</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>Excellence Academy</p>
+                <p>DHAKA MIRPUR 13</p>
+                <p>Dhaka, Bangladesh</p>
+                <p>Email: sports@excellence.edu.bd</p>
+                <p>Phone: +880 1711-123456</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#">Admissions</a>
+                <a href="#">Academic Calendar</a>
+                <a href="#">Sports Schedule</a>
+                <a href="#">News & Events</a>
+                <a href="#">Alumni</a>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="YouTube">▶</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Excellence Academy. All rights reserved. | Designed with excellence in mind.</p>
+        </div>
+    </footer>
+
+    <script>
+        const players = [
+            {
+                name: "SM Shafin",
+                roll: "05",
+                class: "10",
+                sport: "Football",
+                position: "Forward",
+                jersey: "10",
+                photo: "SM",
+                bio: "Shafin has been playing football since age 8 and is our team captain. He demonstrates exceptional leadership both on and off the field.",
+                achievements: "Inter-school Champion 2023, Best Player Award, 45 goals in last season",
+                stats: { matches: 18, goals: 45, assists: 18, mvp: 5 },
+                skills: ["Dribbling", "Speed", "Leadership", "Shooting", "Team Play"],
+                coachNotes: "Shafin shows tremendous potential and dedication. His work ethic inspires the entire team.",
+                galleryCount: 6
+            },
+            {
+                name: "Soadnur Rahman",
+                roll: "20",
+                class: "10",
+                sport: "Cricket",
+                position: "Batsman",
+                jersey: "7",
+                photo: "SR",
+                bio: "Soadnur is our star cricketer with a remarkable ability to read the game and adapt to different bowling styles.",
+                achievements: "District level Best Batsman 2023, Century maker, 850 runs in last season",
+                stats: { matches: 18, runs: 850, centuries: 3, average: 42.5 },
+                skills: ["Batting", "Concentration", "Strategy", "Timing", "Stamina"],
+                coachNotes: "Soadnur has natural talent combined with hard work. He's destined for greater achievements.",
+                galleryCount: 6
+            },
+            {
+                name: "Martini",
+                roll: "15",
+                class: "10",
+                sport: "Basketball",
+                position: "Guard",
+                jersey: "23",
+                photo: "MT",
+                bio: "Martini excels in both offensive and defensive plays. His agility and court vision make him invaluable to the team.",
+                achievements: "Division Champion 2023, Most Valuable Player, 320 points scored",
+                stats: { matches: 25, points: 320, rebounds: 145, assists: 89 },
+                skills: ["Ball Handling", "Defense", "Three-Pointers", "Speed", "Court Vision"],
+                coachNotes: "Martini's basketball IQ is exceptional. He makes everyone around him better.",
+                galleryCount: 6
+            },
+            {
+                name: "Alaxtra",
+                roll: "12",
+                class: "10",
+                sport: "Athletics",
+                position: "Sprinter",
+                jersey: "1",
+                photo: "AX",
+                bio: "Alaxtra specializes in 100m and 200m sprints. Her explosive starts and strong finishes have earned her multiple medals.",
+                achievements: "National Youth Games Bronze 2023, School Record Holder 100m (11.8s)",
+                stats: { events: 18, gold: 8, silver: 6, bronze: 3 },
+                skills: ["Acceleration", "Speed", "Focus", "Endurance", "Mental Strength"],
+                coachNotes: "Alaxtra's dedication to training is remarkable. She has Olympic potential.",
+                galleryCount: 6
+            },
+            {
+                name: "Rahim/Oasi",
+                roll: "08",
+                class: "10",
+                sport: "Football",
+                position: "Midfielder",
+                jersey: "8",
+                photo: "RH",
+                bio: "Oasi/Rahim controls the midfield with precision passing and tactical awareness beyond his years.",
+                achievements: "Rising Star Award 2023, 28 assists in debut season",
+                stats: { matches: 24, goals: 12, assists: 28, tackles: 145 },
+                skills: ["Passing", "Vision", "Stamina", "Tackling", "Game Reading"],
+                coachNotes: "Oasi/Rahim is a natural playmaker. His understanding of the game is exceptional.",
+                galleryCount: 6
+            },
+            {
+                name: "Sadman Mohimen",
+                roll: "10",
+                class: "10",
+                sport: "Football",
+                position: "Goalkeeper",
+                jersey: "11",
+                photo: "SM",
+                bio: "Mohimen is our pace and strongest goalkeeper with remarkable reflexes and the ability to command the defense.",
+                achievements: "100 saves in finals 2023, 42 clean sheets in season",
+                stats: { matches: 18, saves: 169, cleanSheets: 18, penaltySaves: 5 },
+                skills: ["Reflexes", "Positioning", "Communication", "Stamina", "Strategy"],
+                coachNotes: "Shadman Mohimen has the potential to represent at national level. His shot-stopping ability is textbook perfect.",
+                galleryCount: 6
+            },
+            {
+                name: "FAHIM",
+                roll: "01",
+                class: "10",
+                sport: "Athletics",
+                position: "Sprinter",
+                jersey: "01",
+                photo: "FM",
+                bio: "Fahim is our top student-athlete who excels both academically and in sports with remarkable dedication.",
+                achievements: "1st in class consistently, Multiple academic excellence awards",
+                stats: { exams: 18, topScores: 15, average: 95, attendance: 100 },
+                skills: ["Logic Building", "Sharp Mind", "Accuracy", "Stamina", "Strategy"],
+                coachNotes: "Fahim has the potential to represent at national level. His dedication is textbook perfect.",
+                galleryCount: 6
+            },
+            {
+                name: "Rayhan Dewan",
+                roll: "22",
+                class: "11",
+                sport: "Cricket",
+                position: "Bowler",
+                jersey: "22",
+                photo: "RD",
+                bio: "Rayhan is a skilled bowler with excellent control and strategic thinking on the field.",
+                achievements: "5-wicket haul in district finals, Best bowler 2023",
+                stats: { matches: 20, wickets: 45, maidens: 18, economy: 3.2 },
+                skills: ["Fast Bowling", "Accuracy", "Strategy", "Stamina", "Mental Strength"],
+                coachNotes: "Rayhan has tremendous potential with his bowling action and game understanding.",
+                galleryCount: 6
+            }
+        ];
+
+        function renderPlayers() {
+            const grid = document.getElementById('player-grid');
+            grid.innerHTML = players.map(player => `
+                <div class="player-card" data-class="${player.class}" data-sport="${player.sport}" data-position="${player.position}">
+                    <div class="player-photo">${player.photo}</div>
+                    <div class="player-info">
+                        <h3 class="player-name">${player.name}</h3>
+                        <div class="player-meta">
+                            <span class="meta-tag">Roll: ${player.roll}</span>
+                            <span class="meta-tag">Class ${player.class}</span>
+                            <span class="meta-tag">${player.sport}</span>
+                            <span class="meta-tag">${player.position}</span>
+                        </div>
+                        <p class="player-achievements">${player.achievements}</p>
+                        <a href="#" class="view-portfolio" onclick="showPortfolio('${player.roll}'); return false;">View Portfolio</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterPlayers() {
+            const search = document.getElementById('search').value.toLowerCase();
+            const classFilter = document.getElementById('class-filter').value;
+            const sportFilter = document.getElementById('sport-filter').value;
+            const positionFilter = document.getElementById('position-filter').value;
+
+            const cards = document.querySelectorAll('.player-card');
+            cards.forEach(card => {
+                const cardClass = card.getAttribute('data-class');
+                const cardSport = card.getAttribute('data-sport');
+                const cardPosition = card.getAttribute('data-position');
+                const text = card.textContent.toLowerCase();
+
+                const matchSearch = text.includes(search);
+                const matchClass = !classFilter || cardClass === classFilter;
+                const matchSport = !sportFilter || cardSport === sportFilter;
+                const matchPosition = !positionFilter || cardPosition === positionFilter;
+
+                if (matchSearch && matchClass && matchSport && matchPosition) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function showPortfolio(roll) {
+            const player = players.find(p => p.roll === roll);
+            if (!player) return;
+
+            document.getElementById('portfolio-photo').textContent = player.photo;
+            document.getElementById('portfolio-name').textContent = player.name;
+            document.getElementById('portfolio-sport').textContent = player.sport + ' - ' + player.position;
+            document.getElementById('portfolio-jersey').textContent = 'Jersey #' + player.jersey;
+            document.getElementById('portfolio-bio').textContent = player.bio;
+            document.getElementById('portfolio-achievements').textContent = player.achievements;
+            document.getElementById('portfolio-coach-notes').textContent = player.coachNotes;
+
+            const statsGrid = document.getElementById('portfolio-stats');
+            const statKeys = Object.keys(player.stats);
+            statsGrid.innerHTML = statKeys.map(key => `
+                <div class="stat-card">
+                    <div class="stat-value">${player.stats[key]}</div>
+                    <div class="stat-label">${key.charAt(0).toUpperCase() + key.slice(1)}</div>
+                </div>
+            `).join('');
+
+            const skillsList = document.getElementById('portfolio-skills');
+            skillsList.innerHTML = player.skills.map(skill => `
+                <span class="skill-tag">${skill}</span>
+            `).join('');
+
+            const gallery = document.getElementById('portfolio-gallery');
+            gallery.innerHTML = Array(player.galleryCount).fill(0).map((_, i) => `
+                <div class="gallery-item">Photo ${i + 1}</div>
+            `).join('');
+
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('portfolio-page').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function showHome() {
+            document.getElementById('home-page').classList.remove('hidden');
+            document.getElementById('portfolio-page').classList.add('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('nav-menu');
+            menu.classList.toggle('active');
+        }
+
+        function downloadProfile() {
+            alert('PDF download feature coming soon!');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            renderPlayers();
+        });
+    </script>
+</body>
+
+</html>
